@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Vocabulary Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .card {
+            perspective: 1000px;
+            height: 400px;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden; /* Safari */
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-stone-800 mb-2">Business Vocabulary Flashcards</h1>
+            <p class="text-stone-600">Click cards to flip and study vocabulary examples</p>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-stone-600">Progress</span>
+                <span class="text-sm text-stone-600" id="progress-text">1 of 6</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2">
+                <div class="progress-bar bg-emerald-500 h-2 rounded-full" id="progress-bar" style="width: 16.67%"></div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="flex justify-between items-center mb-6">
+            <button id="prev-btn" class="px-4 py-2 bg-white text-stone-600 rounded-lg shadow-sm hover:bg-stone-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                ← Previous
+            </button>
+            <div class="text-stone-600 font-medium" id="card-counter">Card 1 of 6</div>
+            <button id="next-btn" class="px-4 py-2 bg-white text-stone-600 rounded-lg shadow-sm hover:bg-stone-50 transition-colors">
+                Next →
+            </button>
+        </div>
+        
+        <!-- Flashcard -->
+        <div class="card mx-auto max-w-2xl cursor-pointer" id="flashcard">
+            <div class="card-inner">
+                <!-- Front of card -->
+                <div class="card-front bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 shadow-lg">
+                    <div class="text-center">
+                        <h2 class="text-4xl font-bold text-emerald-800 mb-4" id="word-title">Inefficiency</h2>
+                        <p class="text-emerald-700 text-lg mb-6">Click to see examples and usage</p>
+                        <div class="text-stone-500 text-sm">💡 Tap anywhere on the card</div>
+                    </div>
+                </div>
+                
+                <!-- Back of card -->
+                <div class="card-back bg-gradient-to-br from-stone-50 to-amber-50 border border-stone-200 shadow-lg">
+                    <div class="w-full h-full overflow-y-auto p-4">
+                        <h3 class="text-2xl font-bold text-stone-800 mb-6" id="back-title">Inefficiency</h3>
+                        
+                        <div class="space-y-6 text-left">
+                            <!-- Identifying the Problem -->
+                            <div>
+                                <h4 class="text-lg font-semibold text-amber-700 mb-3">🔍 Identifying the Problem:</h4>
+                                <div class="space-y-3" id="problem-examples">
+                                    <div class="bg-white p-3 rounded-lg border border-amber-100">
+                                        <p class="text-stone-700 text-sm">"Many companies we work with are struggling with significant inefficiency in their data processing."</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Presenting the Solution -->
+                            <div>
+                                <h4 class="text-lg font-semibold text-emerald-700 mb-3">💡 Presenting the Solution:</h4>
+                                <div class="space-y-3" id="solution-examples">
+                                    <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                                        <p class="text-stone-700 text-sm">"Our AI tool is specifically designed to tackle this inefficiency head-on."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="text-center mt-8 text-stone-500 text-sm">
+            <p>💡 Study tip: Read each example sentence aloud to practice pronunciation</p>
+        </div>
+    </div>
+
+    <script>
+        const flashcardData = [
+            {
+                word: "Inefficiency",
+                problems: [
+                    "Many companies we work with are struggling with significant inefficiency in their data processing.",
+                    "We've noticed a common inefficiency in how manual reports are generated and distributed.",
+                    "This manual process is a major source of inefficiency, costing your team valuable hours each week."
+                ],
+                solutions: [
+                    "Our AI tool is specifically designed to tackle this inefficiency head-on.",
+                    "By automating the initial analysis, we can completely eliminate this inefficiency.",
+                    "The primary benefit you'll see is a dramatic reduction in operational inefficiency."
+                ]
+            },
+            {
+                word: "Bottlenecks",
+                problems: [
+                    "In your current workflow, the approval process is often a major bottleneck.",
+                    "We can help you identify and remove the key bottlenecks that are slowing down your production.",
+                    "Are you aware of the specific bottlenecks in your supply chain that are causing delays?"
+                ],
+                solutions: [
+                    "Our platform clears these bottlenecks by automatically routing tasks and approvals.",
+                    "The AI predicts where bottlenecks are likely to occur, allowing you to prevent them.",
+                    "This solution will smooth out your workflow and remove the bottlenecks for good."
+                ]
+            },
+            {
+                word: "Repetitive Tasks",
+                problems: [
+                    "Your highly-skilled employees are often stuck doing manual, repetitive tasks like data entry.",
+                    "These repetitive tasks are not only time-consuming but also lead to decreased employee morale.",
+                    "Let's talk about the repetitive tasks that are taking up more than 50% of your team's time."
+                ],
+                solutions: [
+                    "Our AI can take over all those mundane repetitive tasks, freeing up your team for more strategic work.",
+                    "We automate the repetitive tasks, so your human talent can focus on creative problem-solving.",
+                    "Imagine your team no longer having to perform those daily repetitive tasks."
+                ]
+            },
+            {
+                word: "High Costs",
+                problems: [
+                    "Manual processes like these inevitably lead to high costs through labor and errors.",
+                    "We see that companies are facing unexpectedly high costs due to inefficiencies in their logistics.",
+                    "This problem isn't just an annoyance; it's directly contributing to your high costs."
+                ],
+                solutions: [
+                    "Our solution directly targets the root causes of these high costs.",
+                    "While there is an initial investment, the system pays for itself by drastically reducing your high costs over time.",
+                    "The ROI is clear: you will see a significant reduction in these high costs within the first six months."
+                ]
+            },
+            {
+                word: "Human Error",
+                problems: [
+                    "When processes are manual, human error is inevitable.",
+                    "A single instance of human error in this step can cost thousands to correct.",
+                    "These spreadsheets are full of small mistakes due to human error, which affects your reporting accuracy."
+                ],
+                solutions: [
+                    "By implementing AI, we can virtually eliminate human error from this process.",
+                    "The system performs these checks with 100% accuracy, removing the risk of human error.",
+                    "This isn't about replacing people; it's about using AI to prevent costly human error."
+                ]
+            },
+            {
+                word: "Scalability Issues",
+                problems: [
+                    "Your current system works for now, but have you considered the scalability issues as your business grows?",
+                    "Many manual processes create significant scalability issues; they simply can't handle a 50% increase in orders.",
+                    "This is a classic scalability issue—what works for a team of 10 won't work for a team of 50."
+                ],
+                solutions: [
+                    "An AI-driven solution is built for growth; it eliminates these scalability issues from the start.",
+                    "Our platform is cloud-based, meaning it can grow with you without any scalability issues.",
+                    "This allows you to scale your operations smoothly and profitably, without the typical scalability issues."
+                ]
+            }
+        ];
+
+        let currentCard = 0;
+        let isFlipped = false;
+
+        function updateCard() {
+            const data = flashcardData[currentCard];
+            
+            // Update front of card
+            document.getElementById('word-title').textContent = data.word;
+            document.getElementById('back-title').textContent = data.word;
+            
+            // Update problem examples
+            const problemContainer = document.getElementById('problem-examples');
+            problemContainer.innerHTML = '';
+            data.problems.forEach((problem, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white p-3 rounded-lg border border-amber-100';
+                div.innerHTML = `<p class="text-stone-700 text-sm">"${problem}"</p>`;
+                problemContainer.appendChild(div);
+            });
+            
+            // Update solution examples
+            const solutionContainer = document.getElementById('solution-examples');
+            solutionContainer.innerHTML = '';
+            data.solutions.forEach((solution, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white p-3 rounded-lg border border-emerald-100';
+                div.innerHTML = `<p class="text-stone-700 text-sm">"${solution}"</p>`;
+                solutionContainer.appendChild(div);
+            });
+            
+            // Update progress
+            const progress = ((currentCard + 1) / flashcardData.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `${currentCard + 1} of ${flashcardData.length}`;
+            document.getElementById('card-counter').textContent = `Card ${currentCard + 1} of ${flashcardData.length}`;
+            
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = currentCard === 0;
+            document.getElementById('next-btn').disabled = currentCard === flashcardData.length - 1;
+            
+            // Reset flip state
+            const card = document.getElementById('flashcard');
+            if (card.classList.contains('flipped')) {
+                card.classList.remove('flipped');
+                isFlipped = false;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('flashcard').addEventListener('click', function() {
+            this.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', function() {
+            if (currentCard > 0) {
+                currentCard--;
+                updateCard();
+            }
+        });
+
+        document.getElementById('next-btn').addEventListener('click', function() {
+            if (currentCard < flashcardData.length - 1) {
+                currentCard++;
+                updateCard();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault(); // Prevent browser back navigation
+                if (currentCard > 0) {
+                    currentCard--;
+                    updateCard();
+                }
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault(); // Prevent default behavior
+                if (currentCard < flashcardData.length - 1) {
+                    currentCard++;
+                    updateCard();
+                }
+            } else if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('flashcard').classList.toggle('flipped');
+                isFlipped = !isFlipped;
+            }
+        });
+
+        // Initialize
+        updateCard();
+    </script>
+</body>
+</html>
